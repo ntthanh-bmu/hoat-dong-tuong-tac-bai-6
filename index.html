@@ -57,6 +57,20 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
 .note{display:none;background:#12283f;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-top:12px;font-size:14.5px;color:var(--muted)}
 .note.show{display:block}
 .note b{color:var(--accent)}
+.hint-box{display:none;background:#241d08;border:1px solid var(--yellow);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.hint-box.show{display:block}
+.hint-box b{color:var(--yellow);display:block;margin-bottom:6px}
+.hint-box ul{margin:0;padding-left:20px}
+.hint-box li{margin:3px 0}
+.retry-reminder{display:none;background:#3a3013;border:1px solid var(--yellow);border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:15px}
+.retry-reminder.show{display:block}
+.model-box{display:none;background:var(--green-soft);border:1px solid #1f6b42;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.model-box.show{display:block}
+.model-box b{color:var(--green);display:block;margin-bottom:6px}
+.model-box ul{margin:0;padding-left:20px}
+.model-box li{margin:3px 0}
+.chip.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.selected{border-color:var(--yellow);background:#1b3355}
 /* HĐ2 */
 .order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .order-item{display:flex;gap:10px;align-items:flex-start;background:#0e2036;border:1.5px solid var(--line);border-radius:12px;padding:12px}
@@ -132,7 +146,7 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
   <span class="act-tag">HOẠT ĐỘNG 1</span>
   <h2>Xếp đúng thuốc ngủ vào đúng nhóm tác dụng</h2>
   <div class="debai"><b>Đề bài</b>
-    <p>Kéo mỗi thẻ thuốc ngủ vào đúng ngăn theo thời gian gây ngủ (Vòng A), rồi nối mỗi thuốc thử với đúng kết quả định tính của nó (Vòng B). Làm đúng cả 2 vòng mới hoàn thành hoạt động.</p>
+    <p>Hãy kéo thả mỗi thẻ thuốc ngủ vào đúng ngăn theo thời gian gây ngủ (Vòng A), rồi nối mỗi thuốc thử với đúng kết quả định tính của nó (Vòng B). Làm đúng cả 2 vòng mới hoàn thành hoạt động.</p>
   </div>
 
   <h3 class="round">Vòng A — Thuốc ngủ thuộc nhóm tác dụng nào?</h3>
@@ -140,6 +154,13 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
   <div class="pool" id="poolA" aria-label="Các thẻ thuốc ngủ vòng A"></div>
   <div class="bins" id="binsA"></div>
   <div class="feedback" id="fbA" role="status"></div>
+  <div class="hint-box" id="hintA" role="status"></div>
+  <div class="retry-reminder" id="remA"></div>
+  <div class="model-box" id="modelA"></div>
+  <div class="actions">
+    <button class="btn btn-primary" id="checkA" type="button">Kiểm tra</button>
+    <button class="btn btn-ghost" id="retryA" type="button" disabled>Làm lại</button>
+  </div>
   <div class="note" id="noteA"><b>Ghi chú:</b> Cặp dễ nhầm nhất là nhóm ngắn (1–3 giờ) với nhóm rất ngắn (½–1 giờ). Nhóm dài (barbital, phenobarbital, butobarbital, primidon) tan nhiều trong nước hơn các loại khác.</div>
 
   <h3 class="round">Vòng B — Thuốc thử cho kết quả định tính nào?</h3>
@@ -147,6 +168,13 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
   <div class="pool" id="poolB" aria-label="Các thẻ thuốc thử vòng B"></div>
   <div class="bins" id="binsB"></div>
   <div class="feedback" id="fbB" role="status"></div>
+  <div class="hint-box" id="hintB" role="status"></div>
+  <div class="retry-reminder" id="remB"></div>
+  <div class="model-box" id="modelB"></div>
+  <div class="actions">
+    <button class="btn btn-primary" id="checkB" type="button">Kiểm tra</button>
+    <button class="btn btn-ghost" id="retryB" type="button" disabled>Làm lại</button>
+  </div>
   <div class="note" id="noteB"><b>Ghi chú:</b> Phản ứng Parris có độ nhạy 0,03 mg nhưng không đặc hiệu — các chất có nhóm –CO-NH-CO- đều dương tính.</div>
 </section>
 
@@ -155,23 +183,26 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
   <span class="act-tag">HOẠT ĐỘNG 2</span>
   <h2>Sắp xếp “hành trình cấp cứu” của người bệnh ngộ độc cấp</h2>
   <div class="debai"><b>Đề bài</b>
-    <p>Sắp xếp 6 thẻ dưới đây theo đúng trình tự xử trí ngộ độc cấp thuốc ngủ — từ bước đầu tiên đến bước cuối cùng. Sắp đúng cả 6 bước mới hoàn thành hoạt động.</p>
+    <p>Hãy sắp xếp 6 thẻ dưới đây theo đúng trình tự xử trí ngộ độc cấp thuốc ngủ — từ bước đầu tiên đến bước cuối cùng. Sắp đúng cả 6 bước mới hoàn thành hoạt động.</p>
   </div>
   <p class="round-sub">Kéo – thả thẻ để đổi vị trí, hoặc dùng nút ▲ ▼ ở bên phải mỗi thẻ (tiện trên điện thoại), rồi bấm “Kiểm tra”. Có thể sắp lại không giới hạn số lần.</p>
   <ol class="order-list" id="orderList"></ol>
   <div class="actions">
     <button class="btn btn-primary" id="checkOrder" type="button">Kiểm tra</button>
+    <button class="btn btn-ghost" id="retryOrder" type="button" disabled>Làm lại</button>
     <button class="btn btn-ghost" id="shuffleOrder" type="button">Xáo trộn lại</button>
   </div>
   <div class="feedback" id="fbOrder" role="status"></div>
+  <div class="hint-box" id="hintOrder" role="status"></div>
+  <div class="retry-reminder" id="remOrder"></div>
   <div class="diagram" id="diagram">
-    <h4>Sơ đồ trình tự xử trí ngộ độc cấp thuốc ngủ (mục 6.4.1)</h4>
+    <h4>Sơ đồ trình tự xử trí ngộ độc cấp thuốc ngủ</h4>
     <div id="diagramSteps"></div>
     <div class="actions">
       <button class="btn btn-primary" id="downloadDiagram" type="button">Tải sơ đồ về ôn tập (SVG)</button>
     </div>
   </div>
-  <div class="note" id="noteOrder"><b>Lưu ý:</b> Trình tự 6 bước theo mục 6.4.1. Khi người bệnh đã hôn mê, thực hành lâm sàng cần bảo vệ đường thở trước khi rửa dạ dày — nội dung này không có trong bài giảng gốc, giảng viên bổ sung khi dạy.</div>
+  <div class="note" id="noteOrder"><b>Lưu ý:</b> Trình tự gồm 6 bước. Khi người bệnh đã hôn mê, thực hành lâm sàng cần bảo vệ đường thở trước khi rửa dạ dày — nội dung này không có trong bài giảng gốc, giảng viên bổ sung khi dạy.</div>
 </section>
 
 <!-- ============ HĐ3 ============ -->
@@ -179,12 +210,18 @@ h3.round{font-size:17px;margin:20px 0 4px;color:var(--accent)}
   <span class="act-tag">HOẠT ĐỘNG 3</span>
   <h2>Ca trực cấp cứu</h2>
   <div class="debai"><b>Đề bài</b>
-    <p>Bạn là dược sĩ trực cấp cứu. Phòng cấp cứu vừa chuyển đến một người bệnh uống thuốc ngủ quá liều. Bạn có 3 quyết định phải đưa ra: chẩn đoán tình trạng, chọn biện pháp loại bỏ chất độc, và giải thích kết quả xét nghiệm. Trả lời cả 3 quyết định.</p>
+    <p>Hãy chọn phương án đúng cho 3 quyết định của dược sĩ trực cấp cứu khi Phòng cấp cứu vừa chuyển đến một người bệnh uống thuốc ngủ quá liều: chẩn đoán tình trạng, chọn biện pháp loại bỏ chất độc, và giải thích kết quả xét nghiệm. Trả lời cả 3 quyết định.</p>
   </div>
   <div class="case-box"><b class="tag">Tình huống</b>
     <p>23 giờ, bạn là dược sĩ trực cấp cứu. Phòng cấp cứu chuyển đến một người bệnh uống thuốc ngủ quá liều: buồn ngủ, mất dần phản xạ, đồng tử giãn nhưng còn phản xạ với ánh sáng, nhịp thở chậm và nông, huyết áp hạ. Người nhà cho biết nạn nhân uống thuốc cách đây 14 giờ. Phòng xét nghiệm báo tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1. Tình huống này là giả định, không phải ca bệnh thật.</p>
   </div>
   <div id="decisions"></div>
+  <div class="hint-box" id="hintHd3" role="status"></div>
+  <div class="retry-reminder" id="remHd3"></div>
+  <div class="actions">
+    <button class="btn btn-primary" id="checkHd3" type="button">Kiểm tra</button>
+    <button class="btn btn-ghost" id="retryHd3" type="button" disabled>Làm lại</button>
+  </div>
   <p class="score-line" id="scoreLine">Điểm ca trực: 0 / 3 quyết định đúng</p>
   <p class="rubric">Tiêu chí chấm của giảng viên (cho phần giải thích viết thêm): đúng quyết định 50%, đúng căn cứ từ bài giảng 30%, diễn đạt rõ ràng 20%. Mỗi quyết định chọn đúng được 1 điểm; chọn sai có thể chọn lại sau khi đọc phản hồi.</p>
 </section>
@@ -197,7 +234,19 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 
 /* ---------- HĐ1 ---------- */
-var HINT_A="Nhóm rất ngắn tan nhiều trong lipid, nhanh chóng đi vào não gây hôn mê và dùng gây mê — phân biệt với nhóm ngắn 1–3 giờ.";
+var REMINDER_TT="Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+var HINTS_A=[
+  "Ôn lại thời gian gây ngủ của 4 nhóm barbiturat và các thuốc thuộc từng nhóm.",
+  "Ôn lại cặp dễ nhầm: nhóm ngắn (1–3 giờ) với nhóm rất ngắn (½–1 giờ).",
+  "Ôn lại tính chất của nhóm tác dụng dài (tan nhiều trong nước hơn các loại khác) và nhóm rất ngắn (tan nhiều trong lipid, dùng gây mê)."
+];
+var HINTS_B=[
+  "Ôn lại kết quả định tính riêng của từng thuốc thử: thuốc thử Millon, H2SO4, phản ứng Parris và sắc ký lớp mỏng.",
+  "Ôn lại phản ứng Parris: nhạy nhưng không đặc hiệu — các chất có nhóm –CO-NH-CO- đều dương tính.",
+  "Ôn lại các ngăn gây nhiễu: có 2 ngăn là nội dung thật trong bài giảng nhưng thuộc đối tượng khác."
+];
+var hd1State={A:{attempts:0,retryUsed:false,done:false},B:{attempts:0,retryUsed:false,done:false}};
+var HD1ROUNDS={};
 var dataA={
   bins:[
     {id:"long", label:"Tác dụng dài — 8–12 giờ"},
@@ -233,11 +282,23 @@ var dataB={
   ]
 };
 
-function buildRound(poolId,binsId,data,fbId,noteId,hintWrong){
+function buildRound(poolId,binsId,data,fbId,noteId,roundKey,hints){
   var pool=document.getElementById(poolId), binsWrap=document.getElementById(binsId),
       fb=document.getElementById(fbId), note=document.getElementById(noteId);
-  var selected=null, done=0, total=data.cards.length;
+  var key=roundKey, st=hd1State[key];
+  var hintEl=document.getElementById("hint"+key), remEl=document.getElementById("rem"+key),
+      modelEl=document.getElementById("model"+key),
+      checkBtn=document.getElementById("check"+key), retryBtn=document.getElementById("retry"+key);
+  var selected=null, total=data.cards.length;
   var binEls={};
+  function showFb(kind,msg){fb.className="feedback show "+kind; fb.textContent=msg;}
+  function hideFb(){fb.className="feedback"; fb.textContent="";}
+  function hideBoxes(){hintEl.classList.remove("show"); remEl.classList.remove("show"); modelEl.classList.remove("show");}
+  HD1ROUNDS[key]={data:data,poolId:poolId,fb:fb,note:note,hints:hints,
+    hintEl:hintEl,remEl:remEl,modelEl:modelEl,checkBtn:checkBtn,retryBtn:retryBtn,
+    showFb:showFb,hideFb:hideFb,hideBoxes:hideBoxes};
+  checkBtn.addEventListener("click",function(){checkRound1(key);});
+  retryBtn.addEventListener("click",function(){retryRound1(key);});
   data.bins.forEach(function(b){
     var bin=el("div","bin"+(b.trap?" distractor":""));
     bin.dataset.bin=b.id;
@@ -265,6 +326,12 @@ function buildRound(poolId,binsId,data,fbId,noteId,hintWrong){
     chip.addEventListener("click",function(ev){
       ev.stopPropagation();
       if(chip.classList.contains("locked"))return;
+      if(chip.closest(".bin")){
+        if(selected===chip)selected=null;
+        chip.classList.remove("selected");
+        pool.appendChild(chip);
+        return;
+      }
       if(selected===chip){chip.classList.remove("selected");selected=null;return;}
       if(selected)selected.classList.remove("selected");
       selected=chip; chip.classList.add("selected");
@@ -272,33 +339,83 @@ function buildRound(poolId,binsId,data,fbId,noteId,hintWrong){
     chip.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",chip.id); selected=chip;});
     pool.appendChild(chip);
   });
-  function showFb(kind,msg){fb.className="feedback show "+kind; fb.textContent=msg;}
   function attempt(chip,bin){
-    var correctBin=chip.dataset.bin, targetBin=bin.dataset.bin;
     chip.classList.remove("selected"); selected=null;
-    if(correctBin===targetBin){
-      chip.classList.add("locked"); chip.draggable=false; chip.disabled=true;
-      bin._placed.appendChild(chip); done++;
-      if(done===total){
-        showFb("good","Đúng cả "+total+"/"+total+" thẻ ở vòng này. "+(noteId==="noteA"?"Tiếp tục Vòng B để hoàn thành Hoạt động 1.":"Bạn đã hoàn thành Hoạt động 1 — đúng cả 2 vòng."));
-        note.classList.add("show");
-      } else {
-        showFb("good","Đúng! Đã xếp "+done+"/"+total+" thẻ ở vòng này.");
-      }
-    } else {
-      chip.classList.remove("shake"); void chip.offsetWidth; chip.classList.add("shake");
-      var binData=null;
-      data.bins.forEach(function(b){if(b.id===targetBin)binData=b;});
-      if(binData&&binData.trap){
-        showFb("warn","Đây là nội dung thật trong bài giảng nhưng thuộc đối tượng khác — thử lại.");
-      } else {
-        showFb("warn","Chưa đúng — thẻ đã trở về vị trí cũ. Gợi ý: "+hintWrong);
-      }
-    }
+    chip.classList.remove("wrong");
+    bin._placed.appendChild(chip);
+    hideFb(); hideBoxes();
   }
 }
-buildRound("poolA","binsA",dataA,"fbA","noteA",HINT_A);
-buildRound("poolB","binsB",dataB,"fbB","noteB","Hãy nhớ kết quả đặc trưng của từng thuốc thử: thuốc thử Millon, H2SO4, phản ứng Parris và sắc ký lớp mỏng mỗi loại cho một kết quả định tính riêng.");
+function checkRound1(key){
+  var R=HD1ROUNDS[key]; if(!R)return;
+  var st=hd1State[key]; if(st.done)return;
+  var data=R.data, placedAny=false;
+  data.cards.forEach(function(c){
+    var chip=document.getElementById("chip-"+R.poolId+"-"+c.id);
+    if(chip&&chip.closest(".bin"))placedAny=true;
+  });
+  if(!placedAny){R.showFb("warn","Hãy xếp các thẻ vào ngăn trước khi kiểm tra.");return;}
+  st.attempts++;
+  var correct=0;
+  data.cards.forEach(function(c){
+    var chip=document.getElementById("chip-"+R.poolId+"-"+c.id);
+    if(!chip)return;
+    if(chip.classList.contains("locked")){correct++;return;}
+    var binEl=chip.closest(".bin");
+    if(binEl&&binEl.dataset.bin===c.bin){
+      chip.classList.add("locked"); chip.classList.remove("wrong");
+      chip.draggable=false; chip.disabled=true; correct++;
+    } else {
+      chip.classList.add("wrong");
+    }
+  });
+  if(correct===data.cards.length){
+    st.done=true;
+    R.showFb("good","Đúng cả "+data.cards.length+"/"+data.cards.length+" thẻ ở vòng này. "+(key==="A"?"Tiếp tục Vòng B để hoàn thành Hoạt động 1.":"Bạn đã hoàn thành Hoạt động 1 — đúng cả 2 vòng."));
+    R.note.classList.add("show");
+    R.hideBoxes();
+    R.checkBtn.disabled=true; R.retryBtn.disabled=true;
+    return;
+  }
+  if(st.attempts===1){
+    R.showFb("warn","Đúng "+correct+"/"+data.cards.length+" thẻ ở vòng này. Các thẻ đúng đã được khóa lại; các thẻ tô đỏ vẫn ở trong ngăn.");
+    R.hintEl.innerHTML="<b>Gợi ý ôn tập</b><ul>"+R.hints.map(function(h){return "<li>"+h+"</li>";}).join("")+"</ul>";
+    R.hintEl.classList.add("show");
+    R.remEl.textContent=REMINDER_TT; R.remEl.classList.add("show");
+    R.modelEl.classList.remove("show");
+    R.retryBtn.disabled=false;
+  } else {
+    R.showFb("warn","Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/"+data.cards.length+" thẻ). Đáp án đúng ở ngay dưới đây.");
+    var items=data.cards.map(function(c){
+      var label="";
+      data.bins.forEach(function(b){if(b.id===c.bin)label=b.label;});
+      return "<li>"+c.text+" → "+label+"</li>";
+    }).join("");
+    R.modelEl.innerHTML="<b>Đáp án đúng</b><ul>"+items+"</ul>";
+    R.modelEl.classList.add("show");
+    R.note.classList.add("show");
+    R.hintEl.classList.remove("show"); R.remEl.classList.remove("show");
+    st.done=true;
+    R.checkBtn.disabled=true; R.retryBtn.disabled=true;
+  }
+}
+function retryRound1(key){
+  var R=HD1ROUNDS[key]; if(!R)return;
+  var st=hd1State[key];
+  if(st.done||st.attempts!==1||st.retryUsed)return;
+  st.retryUsed=true;
+  var pool=document.getElementById(R.poolId);
+  R.data.cards.forEach(function(c){
+    var chip=document.getElementById("chip-"+R.poolId+"-"+c.id);
+    if(!chip||chip.classList.contains("locked"))return;
+    chip.classList.remove("wrong","selected");
+    pool.appendChild(chip);
+  });
+  R.hideFb(); R.hideBoxes();
+  R.retryBtn.disabled=true;
+}
+buildRound("poolA","binsA",dataA,"fbA","noteA","A",HINTS_A);
+buildRound("poolB","binsB",dataB,"fbB","noteB","B",HINTS_B);
 
 /* ---------- HĐ2 ---------- */
 var steps=[
@@ -313,6 +430,16 @@ var correctOrder=["b","d","f","c","a","e"];
 var orderList=document.getElementById("orderList");
 var fbOrder=document.getElementById("fbOrder");
 var dragItem=null;
+var hd2Attempts=0, hd2RetryUsed=false, hd2Done=false;
+var HD2_HINTS={
+  b:"Ôn lại bước đầu tiên trong trình tự xử trí ngộ độc cấp.",
+  d:"Ôn lại cách rửa dạ dày: dung dịch dùng và thời điểm thực hiện, kể cả khi ngộ độc từ lâu.",
+  f:"Ôn lại cách dùng than hoạt và sorbitol để hấp phụ độc chất.",
+  c:"Ôn lại các biện pháp đảm bảo thông khí cho người bệnh hôn mê.",
+  a:"Ôn lại các biện pháp tăng đào thải: lợi tiểu cưỡng bức, lợi niệu thẩm thấu, kiềm hóa huyết tương.",
+  e:"Ôn lại vị trí của lọc ngoài thận trong trình tự xử trí."
+};
+var hintOrderEl=document.getElementById("hintOrder"), remOrderEl=document.getElementById("remOrder");
 
 function renderOrder(items){
   orderList.innerHTML="";
@@ -365,17 +492,21 @@ function clearOrderMarks(){
   fbOrder.className="feedback"; fbOrder.textContent="";
   document.getElementById("diagram").classList.remove("show");
   document.getElementById("noteOrder").classList.remove("show");
+  hintOrderEl.classList.remove("show"); remOrderEl.classList.remove("show");
 }
 renderOrder(shuffle(steps));
 document.getElementById("shuffleOrder").addEventListener("click",function(){renderOrder(shuffle(steps));clearOrderMarks();});
 document.getElementById("checkOrder").addEventListener("click",function(){
-  var items=currentItems(); var allRight=true;
+  if(hd2Done)return;
+  hd2Attempts++;
+  var items=currentItems(); var allRight=true; var wrongHints=[];
   orderList.querySelectorAll(".order-item").forEach(function(li,idx){
     var ok=items[idx].id===correctOrder[idx];
     li.classList.toggle("right",ok); li.classList.toggle("wrong",!ok);
-    if(!ok)allRight=false;
+    if(!ok){allRight=false; wrongHints.push("<li>"+HD2_HINTS[items[idx].id]+"</li>");}
   });
   if(allRight){
+    hd2Done=true;
     fbOrder.className="feedback show good";
     fbOrder.textContent="Đúng cả 6/6 bước! Bạn đã hoàn thành Hoạt động 2.";
     var dg=document.getElementById("diagramSteps"); dg.innerHTML="";
@@ -386,11 +517,41 @@ document.getElementById("checkOrder").addEventListener("click",function(){
     });
     document.getElementById("diagram").classList.add("show");
     document.getElementById("noteOrder").classList.add("show");
-  } else {
+    hintOrderEl.classList.remove("show"); remOrderEl.classList.remove("show");
+    document.getElementById("checkOrder").disabled=true;
+    document.getElementById("retryOrder").disabled=true;
+    document.getElementById("shuffleOrder").disabled=true;
+  } else if(hd2Attempts===1){
     fbOrder.className="feedback show warn";
-    fbOrder.textContent="Chưa đúng thứ tự — các vị trí viền đỏ là vị trí sai. Gợi ý: Rửa dạ dày thực hiện ngay cả khi ngộ độc từ lâu — và than hoạt được cho uống sau khi rửa dạ dày. Hãy sắp lại rồi kiểm tra tiếp.";
+    fbOrder.textContent="Chưa đúng thứ tự — các vị trí viền đỏ là vị trí sai.";
+    hintOrderEl.innerHTML="<b>Gợi ý ôn tập</b><ul>"+wrongHints.join("")+"</ul>";
+    hintOrderEl.classList.add("show");
+    remOrderEl.textContent=REMINDER_TT; remOrderEl.classList.add("show");
     document.getElementById("diagram").classList.remove("show");
+    document.getElementById("retryOrder").disabled=false;
+  } else {
+    hd2Done=true;
+    fbOrder.className="feedback show warn";
+    fbOrder.textContent="Lần chấm thứ hai vẫn chưa đúng hết. Sơ đồ trình tự đúng ở ngay dưới đây — hãy đọc kỹ.";
+    var dg2=document.getElementById("diagramSteps"); dg2.innerHTML="";
+    steps.forEach(function(s,idx){
+      var row=el("div","dstep");
+      row.appendChild(el("span","n",String(idx+1)));
+      var p=el("p",null,s.text); row.appendChild(p); dg2.appendChild(row);
+    });
+    document.getElementById("diagram").classList.add("show");
+    document.getElementById("noteOrder").classList.add("show");
+    hintOrderEl.classList.remove("show"); remOrderEl.classList.remove("show");
+    document.getElementById("checkOrder").disabled=true;
+    document.getElementById("retryOrder").disabled=true;
+    document.getElementById("shuffleOrder").disabled=true;
   }
+});
+document.getElementById("retryOrder").addEventListener("click",function(){
+  if(hd2Done||hd2Attempts!==1||hd2RetryUsed)return;
+  hd2RetryUsed=true;
+  renderOrder(shuffle(steps)); clearOrderMarks();
+  document.getElementById("retryOrder").disabled=true;
 });
 document.getElementById("downloadDiagram").addEventListener("click",function(){
   var lines=steps.map(function(s,i){return (i+1)+". "+s.short;});
@@ -399,7 +560,7 @@ document.getElementById("downloadDiagram").addEventListener("click",function(){
     var y=52+i*44;
     return '<circle cx="46" cy="'+(y-6)+'" r="14" fill="#2f9e5f"/><text x="46" y="'+(y-1)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">'+(i+1)+'</text><text x="74" y="'+y+'" font-size="16" fill="#12233a">'+t+'</text>'+(i<lines.length-1?'<line x1="46" y1="'+(y+10)+'" x2="46" y2="'+(y+28)+'" stroke="#7aa2c9" stroke-width="2"/>':"");
   }).join("");
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="'+h+'" viewBox="0 0 640 '+h+'"><rect width="640" height="'+h+'" fill="#ffffff"/><text x="24" y="30" font-size="18" font-weight="bold" fill="#12233a">Trình tự xử trí ngộ độc cấp thuốc ngủ (mục 6.4.1)</text>'+body+'</svg>';
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="'+h+'" viewBox="0 0 640 '+h+'"><rect width="640" height="'+h+'" fill="#ffffff"/><text x="24" y="30" font-size="18" font-weight="bold" fill="#12233a">Trình tự xử trí ngộ độc cấp thuốc ngủ</text>'+body+'</svg>';
   var blob=new Blob([svg],{type:"image/svg+xml"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="so-do-xu-tri-ngo-doc-cap-thuoc-ngu-bai-6.svg";
   document.body.appendChild(a); a.click(); a.remove();
@@ -411,7 +572,7 @@ var decisions=[
   {title:"Quyết định 1 — Chẩn đoán tình trạng",
    q:"Các dấu hiệu trên phù hợp với tình trạng nào, và nguy cơ tử vong do nguyên nhân nào?",
    options:[
-     {t:"Ngộ độc cấp thuốc ngủ, nguy cơ hôn mê và chết do liệt hô hấp, phù não, suy thận cấp.", ok:true, fb:"Các dấu hiệu là triệu chứng ngộ độc cấp; người bệnh hôn mê và chết do liệt hô hấp, phù não, suy thận cấp (mục 6.3)."},
+     {t:"Ngộ độc cấp thuốc ngủ, nguy cơ hôn mê và chết do liệt hô hấp, phù não, suy thận cấp.", ok:true, fb:"Các dấu hiệu là triệu chứng ngộ độc cấp; người bệnh hôn mê và chết do liệt hô hấp, phù não, suy thận cấp."},
      {t:"Tác dụng phụ của phenobarbital, buồn ngủ và hồng cầu khổng lồ trong máu ngoại vi.", ok:false, fb:"Đây là tác dụng phụ của phenobarbital (khoảng 1% trường hợp), mức độ nhẹ, không có rối loạn hô hấp và tuần hoàn như trong tình huống."},
      {t:"Ngộ độc mạn do lạm dụng thuốc ngủ, co giật, hoảng loạn, tinh thần mê sảng.", ok:false, fb:"Đây là biểu hiện ngộ độc mạn do lạm dụng, không phù hợp với tình huống uống quá liều cấp tính."},
      {t:"Ngộ độc cấp thuốc ngủ, nguy cơ chết do trụy tim mạch.", ok:false, fb:"Trụy tim mạch là triệu chứng rối loạn tuần hoàn, không phải nguyên nhân tử vong được ghi trong bài giảng."}
@@ -422,7 +583,7 @@ var decisions=[
      {t:"Rửa dạ dày bằng NaCl 0,9% hoặc KMnO4 0,1%, lấy dịch rửa để tìm độc chất, cho uống than hoạt để hấp phụ độc chất.", ok:true, fb:"Rửa dạ dày bằng NaCl 0,9% hoặc KMnO4 0,1% ngay cả khi ngộ độc từ lâu; cho uống than hoạt (hoặc sorbitol 1–2 g/kg)."},
      {t:"Rửa dạ dày bằng glucose 5%, lấy dịch rửa để tìm độc chất, cho uống than hoạt để hấp phụ độc chất.", ok:false, fb:"Glucose 5% là dung dịch truyền để gây lợi tiểu cưỡng bức, không phải dung dịch rửa dạ dày."},
      {t:"Rửa dạ dày bằng NaHCO3 1,4%, lấy dịch rửa để tìm độc chất, cho uống than hoạt để hấp phụ độc chất.", ok:false, fb:"NaHCO3 1,4% là dung dịch truyền tĩnh mạch để kiềm hóa huyết tương, không phải dung dịch rửa dạ dày."},
-     {t:"Không rửa dạ dày vì đã uống thuốc từ lâu, cho uống than hoạt để hấp phụ độc chất.", ok:false, fb:"Bài giảng yêu cầu rửa dạ dày ngay cả khi ngộ độc từ lâu (mục 6.4.1)."}
+     {t:"Không rửa dạ dày vì đã uống thuốc từ lâu, cho uống than hoạt để hấp phụ độc chất.", ok:false, fb:"Bài giảng yêu cầu rửa dạ dày ngay cả khi ngộ độc từ lâu."}
    ]},
   {title:"Quyết định 3 — Giải thích kết quả xét nghiệm",
    q:"Tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1, nạn nhân uống thuốc cách đây 14 giờ — bạn kết luận thế nào, và ước lượng liều uống bằng cách nào?",
@@ -430,12 +591,21 @@ var decisions=[
      {t:"Tỉ số không còn giá trị; ước lượng liều uống theo lượng barbiturat tìm thấy trong phủ tạng.", ok:true, fb:"Tỉ số không có giá trị đối với các trường hợp đã uống từ 12–15 giờ trở lên; nạn nhân uống thuốc cách đây 14 giờ nên ước lượng liều uống theo lượng barbiturat tìm thấy trong phủ tạng (Kohn-Abrest: vài decigam → liều lớn tới vài gam; vài centigam → không quá 2 gam; lượng ít hoặc không tìm thấy → không quá 1 gam)."},
      {t:"Tỉ số khoảng 1 kết luận nạn nhân bị ngộ độc trường diễn, không cần xét thời gian uống thuốc.", ok:false, fb:"Bỏ qua giới hạn 12–15 giờ của tỉ số Wright."},
      {t:"Tỉ số khoảng 1 kết luận nạn nhân đã uống một liều rất cao, không cần xét thời gian uống thuốc.", ok:false, fb:"Tỉ số >> 1 mới gợi ý nạn nhân uống một liều rất cao, không phải tỉ số khoảng 1."},
-     {t:"Xác định nồng độ barbiturat trong máu để kết luận có ngộ độc hay không, không cần xác định loại barbiturat.", ok:false, fb:"Xác định nồng độ không có cơ sở kết luận ngộ độc, và cần xác định rõ barbiturat loại nào (mục 6.7)."}
+     {t:"Xác định nồng độ barbiturat trong máu để kết luận có ngộ độc hay không, không cần xác định loại barbiturat.", ok:false, fb:"Xác định nồng độ không có cơ sở kết luận ngộ độc, và cần xác định rõ barbiturat loại nào."}
    ]}
 ];
-var score=0, solved=[false,false,false];
+var HD3_HINTS=[
+  "Ôn lại triệu chứng ngộ độc cấp của barbiturat và nguyên nhân tử vong.",
+  "Ôn lại cách rửa dạ dày và cách dùng than hoạt, sorbitol khi ngộ độc cấp.",
+  "Ôn lại cách giải thích tỉ số (barbiturat/máu)/(barbiturat/gan) và cách ước lượng liều uống theo lượng barbiturat trong phủ tạng."
+];
+var score=0, solved=[false,false,false], solvedFb=[null,null,null], selected3=[null,null,null];
+var hd3Attempts=0, hd3RetryUsed=false, hd3Done=false;
+var hd3UI=[];
 var decWrap=document.getElementById("decisions");
 var scoreLine=document.getElementById("scoreLine");
+var hd3HintEl=document.getElementById("hintHd3"), hd3RemEl=document.getElementById("remHd3");
+var hd3CheckBtn=document.getElementById("checkHd3"), hd3RetryBtn=document.getElementById("retryHd3");
 decisions.forEach(function(d,di){
   var box=el("div","decision");
   box.appendChild(el("h4",null,d.title));
@@ -448,22 +618,104 @@ decisions.forEach(function(d,di){
     btn.appendChild(el("span","letter","ABCD"[oi]));
     btn.appendChild(el("span",null,o.t));
     btn.addEventListener("click",function(){
-      if(solved[di])return;
-      if(o.ok){
-        btn.classList.remove("wrong"); btn.classList.add("correct");
-        opts.querySelectorAll(".opt").forEach(function(b){b.disabled=true;});
-        solved[di]=true; score++;
-        scoreLine.textContent="Điểm ca trực: "+score+" / 3 quyết định đúng"+(score===3?" — Bạn đã hoàn thành Hoạt động 3.":"");
-        fb.className="feedback show good"; fb.textContent="Đúng (+1 điểm). "+o.fb;
-      } else {
-        btn.classList.add("wrong"); btn.disabled=true;
-        fb.className="feedback show warn"; fb.textContent="Chưa đúng. "+o.fb+" Hãy chọn lại phương án khác.";
-      }
+      if(solved[di]||hd3Done)return;
+      if(selected3[di]===btn){btn.classList.remove("selected"); selected3[di]=null; return;}
+      opts.querySelectorAll(".opt").forEach(function(b){b.classList.remove("selected");});
+      selected3[di]=btn; btn.classList.add("selected");
+      fb.className="feedback"; fb.textContent="";
     });
     opts.appendChild(btn);
   });
   box.appendChild(opts); box.appendChild(fb);
   decWrap.appendChild(box);
+  hd3UI.push({opts:opts,fb:fb});
+});
+hd3CheckBtn.addEventListener("click",function(){
+  if(hd3Done)return;
+  for(var di=0;di<3;di++){
+    if(!solved[di]&&!selected3[di]){
+      hd3UI[di].fb.className="feedback show warn";
+      hd3UI[di].fb.textContent="Hãy chọn một phương án cho quyết định này rồi bấm “Kiểm tra”.";
+      return;
+    }
+  }
+  hd3Attempts++;
+  var anyWrong=false;
+  var newlyCorrect=[];
+  for(var di2=0;di2<3;di2++){
+    if(solved[di2])continue;
+    var ui=hd3UI[di2], sel=selected3[di2];
+    var btns=ui.opts.querySelectorAll(".opt");
+    var oi=-1;
+    for(var k=0;k<btns.length;k++){if(btns[k]===sel)oi=k;}
+    var o=decisions[di2].options[oi];
+    if(o.ok){
+      sel.classList.remove("selected"); sel.classList.add("correct");
+      btns.forEach(function(b){b.disabled=true;});
+      solved[di2]=true; solvedFb[di2]=o.fb; score++;
+      scoreLine.textContent="Điểm ca trực: "+score+" / 3 quyết định đúng"+(score===3?" — Bạn đã hoàn thành Hoạt động 3.":"");
+      newlyCorrect.push(di2);
+    } else {
+      anyWrong=true;
+      sel.classList.remove("selected"); sel.classList.add("wrong"); sel.disabled=true;
+      if(hd3Attempts===1){
+        ui.fb.className="feedback"; ui.fb.textContent="";
+      } else {
+        var correctOpt=null;
+        decisions[di2].options.forEach(function(oo,oj){
+          if(oo.ok){correctOpt=oo; btns[oj].classList.add("correct");}
+        });
+        btns.forEach(function(b){b.disabled=true;});
+        ui.fb.className="feedback show good"; ui.fb.textContent="Đáp án đúng. "+correctOpt.fb;
+      }
+    }
+  }
+  /* Strict pattern: explanations appear only after attempt 2, or on a fully
+     correct attempt 1. On a partially-correct attempt 1, correct items show
+     only the green marking + the point, never the explanation text. */
+  function showCorrectFb(d){
+    hd3UI[d].fb.className="feedback show good";
+    hd3UI[d].fb.textContent="Đúng (+1 điểm). "+solvedFb[d];
+  }
+  if(!anyWrong){
+    for(var d=0;d<3;d++) showCorrectFb(d);
+    hd3Done=true;
+    hd3HintEl.classList.remove("show"); hd3RemEl.classList.remove("show");
+    hd3CheckBtn.disabled=true; hd3RetryBtn.disabled=true;
+    return;
+  }
+  if(hd3Attempts===1){
+    newlyCorrect.forEach(function(d){
+      hd3UI[d].fb.className="feedback show good";
+      hd3UI[d].fb.textContent="Đúng (+1 điểm).";
+    });
+    var items=[];
+    for(var m=0;m<3;m++){if(!solved[m])items.push("<li>"+HD3_HINTS[m]+"</li>");}
+    hd3HintEl.innerHTML="<b>Gợi ý ôn tập</b><ul>"+items.join("")+"</ul>";
+    hd3HintEl.classList.add("show");
+    hd3RemEl.textContent=REMINDER_TT; hd3RemEl.classList.add("show");
+    hd3RetryBtn.disabled=false;
+  } else {
+    for(var d2=0;d2<3;d2++){ if(solved[d2]) showCorrectFb(d2); }
+    hd3Done=true;
+    hd3HintEl.classList.remove("show"); hd3RemEl.classList.remove("show");
+    hd3CheckBtn.disabled=true; hd3RetryBtn.disabled=true;
+  }
+});
+hd3RetryBtn.addEventListener("click",function(){
+  if(hd3Done||hd3Attempts!==1||hd3RetryUsed)return;
+  hd3RetryUsed=true;
+  for(var di=0;di<3;di++){
+    if(solved[di])continue;
+    selected3[di]=null;
+    hd3UI[di].opts.querySelectorAll(".opt").forEach(function(b){
+      b.classList.remove("selected");
+      if(!b.classList.contains("wrong"))b.disabled=false;
+    });
+    hd3UI[di].fb.className="feedback"; hd3UI[di].fb.textContent="";
+  }
+  hd3HintEl.classList.remove("show"); hd3RemEl.classList.remove("show");
+  hd3RetryBtn.disabled=true;
 });
 })();
 </script>
